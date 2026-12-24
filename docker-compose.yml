@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  fraud-api:
+    build: .
+    container_name: fraud-detection-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - ./data/logs:/app/data/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  mlflow-ui:
+    image: python:3.11-slim
+    container_name: fraud-mlflow-ui
+    working_dir: /app
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/app/mlruns
+    command: >
+      sh -c "pip install --no-cache-dir mlflow>=2.11.0,<3.0.0 &&
+             mlflow ui --host 0.0.0.0 --port 5000 --backend-store-uri file:///app/mlruns"

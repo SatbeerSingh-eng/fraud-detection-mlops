@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+venv/
+.venv/
+env/
+
+# Large data & local artifacts (keep .gitkeep)
+data/raw/*.csv
+data/processed/*.csv
+data/logs/*.csv
+models/*.json
+reports/*.html
+reports/*.png
+reports/*.json
+
+# MLflow local store
+mlruns/
+mlartifacts/
+
+# Environment & IDE
+.env
+.vscode/
+.idea/
+.DS_Store
